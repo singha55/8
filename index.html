@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>For My Teddy Bear Day, Ahlea</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Dancing Script', cursive;
+      overflow: hidden;
+      text-align: center;
+      background: linear-gradient(135deg, #f5e6d3, #e6ccb2);
+    }
+
+    .bg-photo {
+      position: fixed;
+      inset: 0;
+      background: url("26934.jpg") center / cover no-repeat;
+      filter: blur(5px) brightness(0.9);
+      transform: scale(1.05);
+      z-index: 0;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 248, 225, 0.5);
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 5;
+      padding-top: 60px;
+    }
+
+    h1 {
+      color: #6d4c41;
+      font-size: 40px;
+      line-height: 1.3;
+      padding: 0 15px;
+    }
+
+    p {
+      font-size: 22px;
+      color: #8d6e63;
+    }
+
+    .her-photo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #d7b899;
+      box-shadow: 0 0 25px rgba(141, 110, 99, 0.4);
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      margin: 15px;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    /* YES BUTTON */
+    .teddy-btn {
+      padding: 18px 40px;
+      border-radius: 50px;
+      font-size: 23px;
+      color: #5d4037;
+      font-weight: 700;
+      background: linear-gradient(145deg, #f2d2b6, #d7b899);
+      box-shadow:
+        0 8px 18px rgba(0,0,0,0.15),
+        inset 0 3px 6px rgba(255,255,255,0.5),
+        inset 0 -3px 6px rgba(0,0,0,0.08);
+      position: relative;
+      transition: all 0.25s ease;
+    }
+
+    .teddy-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .teddy-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* teddy ears */
+    .teddy-btn::before,
+    .teddy-btn::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: #d7b899;
+      border-radius: 50%;
+      top: -8px;
+    }
+
+    .teddy-btn::before { left: 18px; }
+    .teddy-btn::after { right: 18px; }
+
+    /* heartbeat text */
+    .teddy-btn span {
+      display: inline-block;
+      animation: heartBeat 1.2s infinite;
+    }
+
+    @keyframes heartBeat {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    /* NO button */
+    .no {
+      padding: 14px 30px;
+      border-radius: 30px;
+      font-size: 20px;
+      background: #bdbdbd;
+      color: white;
+    }
+
+    #answer {
+      margin-top: 35px;
+      font-size: 26px;
+      color: #6d4c41;
+      font-weight: 600;
+    }
+
+    /* floating text */
+    .float {
+      position: fixed;
+      bottom: -20px;
+      animation: floatUp 8s linear forwards;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      white-space: nowrap;
+      color: #6d4c41;
+      font-weight: 600;
+    }
+
+    @keyframes floatUp {
+      100% {
+        transform: translateY(-110vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    /* popup */
+    .popup-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    .popup {
+      background: #fffaf0;
+      color: #6d4c41;
+      padding: 30px;
+      border-radius: 22px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-btn {
+      margin-top: 15px;
+      background: #a47551;
+      padding: 10px 22px;
+      border-radius: 25px;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-photo"></div>
+  <div class="overlay"></div>
+
+  <div class="content">
+    <img src="26934.jpg" class="her-photo">
+
+    <h1>
+      Ahlea, on this Teddy Bear Day,
+      sending you the warmest hug in the world 🧸
+    </h1>
+
+    <p>With all my love — Sun ❤️</p>
+
+    <button class="btn teddy-btn" onclick="acceptTeddy()">
+      <span>🧸 Accept Teddy</span>
+    </button>
+
+    <button class="btn no" onmouseover="runAway(this)">No</button>
+
+    <p id="answer"></p>
+  </div>
+
+  <div class="popup-bg" id="popup">
+    <div class="popup">
+      <h2>For You ❤️</h2>
+      <p>
+        you have my teddy bear
+        that hugs you whenever you miss me,
+        comforts you when you're sad,
+        and reminds you how special you are to me.
+      </p>
+      <button class="close-btn" onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+  <audio id="loveMusic" src="love.mp3" loop></audio>
+
+  <script>
+    const answer = document.getElementById("answer");
+    const music = document.getElementById("loveMusic");
+    const popup = document.getElementById("popup");
+
+    startFloating("Ahlea ❤️ Sun", 900);
+
+    function acceptTeddy() {
+      answer.textContent = "You just made my Teddy Bear Day the happiest 🧸❤️";
+      music.play();
+      popup.style.display = "flex";
+      startFloating("I Love You", 400);
+    }
+
+    function closePopup() {
+      popup.style.display = "none";
+    }
+
+    function runAway(btn) {
+      btn.style.position = "absolute";
+      btn.style.left = Math.random() * (window.innerWidth - 140) + "px";
+      btn.style.top = Math.random() * (window.innerHeight - 100) + "px";
+    }
+
+    function startFloating(text, speed) {
+      setInterval(() => {
+        const el = document.createElement("div");
+        el.className = "float";
+        el.textContent = text;
+        el.style.left = Math.random() * innerWidth + "px";
+        el.style.fontSize = (18 + Math.random() * 10) + "px";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 8000);
+      }, speed);
+    }
+  </script>
+
+</body>
+</html>
